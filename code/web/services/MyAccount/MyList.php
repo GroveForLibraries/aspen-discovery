@@ -43,6 +43,10 @@ class MyAccount_MyList extends MyAccount {
 		$interface->assign('facetCountsToShow', $groupedWorkDisplaySettings->facetCountsToShow);
 		// Fetch the List object
 		$listId = $_REQUEST['id'];
+		if (isset($_SESSION['listSaveError']) && $_SESSION['listSaveError']['listId'] == $listId) {
+			$interface->assign('listSaveError', $_SESSION['listSaveError']['message']);
+			unset($_SESSION['listSaveError']);
+		}
 		$_SESSION['returnToModule'] = 'MyAccount';
 		$_SESSION['returnToAction'] = 'MyList';
 		$_SESSION['returnToId'] = $listId;
@@ -132,25 +136,33 @@ class MyAccount_MyList extends MyAccount {
 			if (isset($_REQUEST['myListActionHead']) && strlen($_REQUEST['myListActionHead']) > 0) {
 				$actionToPerform = $_REQUEST['myListActionHead'];
 				if ($actionToPerform == 'saveList') {
-					$list->title = strip_tags($_REQUEST['newTitle']);
-					$list->description = strip_tags($_REQUEST['newDescription']);
-					$list->public = isset($_REQUEST['public']) && ($_REQUEST['public'] == 'true' || $_REQUEST['public'] == 'on');
-					if (!$list->public) {
-						$list->searchable = false;
-						$list->displayListAuthor = false;
+					$newTitle = strip_tags($_REQUEST['newTitle'] ?? '');
+					if (empty(trim($newTitle))) {
+						$_SESSION['listSaveError'] = [
+							'listId' => $list->id,
+							'message' => 'A list title is required.',
+						];
 					} else {
-						if (UserAccount::userHasPermission('Include Lists In Search Results')) {
-							$list->searchable = isset($_REQUEST['searchable']) && ($_REQUEST['searchable'] == 'true' || $_REQUEST['searchable'] == 'on');
-							$list->displayListAuthor = isset($_REQUEST['displayListAuthor']) && ($_REQUEST['displayListAuthor'] == 'true' || $_REQUEST['displayListAuthor'] == 'on');
-							$list->customAuthorName = $_REQUEST['customAuthorName'] ?? '';
+						$list->title = $newTitle;
+						$list->description = strip_tags($_REQUEST['newDescription']);
+						$list->public = isset($_REQUEST['public']) && ($_REQUEST['public'] == 'true' || $_REQUEST['public'] == 'on');
+						if (!$list->public) {
+							$list->searchable = false;
+							$list->displayListAuthor = false;
+						} else {
+							if (UserAccount::userHasPermission('Include Lists In Search Results')) {
+								$list->searchable = isset($_REQUEST['searchable']) && ($_REQUEST['searchable'] == 'true' || $_REQUEST['searchable'] == 'on');
+								$list->displayListAuthor = isset($_REQUEST['displayListAuthor']) && ($_REQUEST['displayListAuthor'] == 'true' || $_REQUEST['displayListAuthor'] == 'on');
+								$list->customAuthorName = $_REQUEST['customAuthorName'] ?? '';
+							}
 						}
+						if ($showListGroup) {
+							$list->listGroupId = isset($_REQUEST['listGroupSelect']) ? intval($_REQUEST['listGroupSelect']) : -1;
+						}
+						$this->reloadCover();
+						$list->update();
+						$list->fixWeights();
 					}
-					if ($showListGroup) {
-						$list->listGroupId = isset($_REQUEST['listGroupSelect']) ? intval($_REQUEST['listGroupSelect']) : -1;
-					}
-					$this->reloadCover();
-					$list->update();
-					$list->fixWeights();
 				} elseif ($actionToPerform == 'deleteList') {
 					$list->delete();
 

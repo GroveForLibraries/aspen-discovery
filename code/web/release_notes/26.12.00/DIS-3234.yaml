@@ -1,0 +1,12 @@
+Jira: DIS-3234
+Type: Bug
+Developer: Stephen Wicks (SW)
+Contributing Org: Grove For Libraries
+Sponsor:
+GroveRelease: 26.12.00
+CommunityRelease: 27.05.00
+Component: Lists
+Description:
+  - Fix bug where you can edit a list to have no title
+New Settings:
+New Permissions:
