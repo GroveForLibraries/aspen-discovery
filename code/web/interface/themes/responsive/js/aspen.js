@@ -11046,9 +11046,7 @@ AspenDiscovery.CloudLibrary = (function () {
 
 		renewCheckout: function (patronId, recordId) {
 			var $checkoutRow = $('.cloudLibraryCheckout_' + recordId);
-			var $renewButton = $checkoutRow.find('a').filter(function() {
-				return $(this).text().indexOf('Renew Checkout') >= 0;
-			});
+			var $renewButton = $checkoutRow.find('.cloud-library-renew-button');
 
 			var originalButtonText = $renewButton.html();
 			$renewButton.html('<i class="fas fa-spinner fa-spin"></i> Renewing...');
@@ -11091,9 +11089,7 @@ AspenDiscovery.CloudLibrary = (function () {
 									$expiresRow.css('background-color', '');
 								}, 5000);
 
-								$renewButton.closest('.btn-group').find('a').filter(function() {
-									return $(this).text().indexOf('Renew Checkout') >= 0;
-								}).hide();
+								$renewButton.hide();
 
 								setTimeout(function() {
 									var currentSource = 'cloud_library';
@@ -11138,7 +11134,6 @@ AspenDiscovery.CloudLibrary = (function () {
 				}
 			});
 
-			// Prevent default anchor behavior
 			return false;
 		},
 
@@ -11223,6 +11218,7 @@ AspenDiscovery.CloudLibrary = (function () {
 		},
 	}
 }(AspenDiscovery.CloudLibrary || {}));
+
 AspenDiscovery.CourseReserves = (function(){
 	// noinspection JSUnusedGlobalSymbols
 	return {
@@ -17277,6 +17273,7 @@ AspenDiscovery.ResultsList = (function(){
 		}
 	};
 }(AspenDiscovery.ResultsList || {}));
+
 AspenDiscovery.Searches = (function(){
 	$(document).ready(function(){
 		AspenDiscovery.Searches.initAutoComplete({});
