@@ -11697,7 +11697,7 @@ class MyAccount_AJAX extends JSON_Action {
 		if ($numResults == 1 && $patron->find(true)) {
 			if ($patron->id == UserAccount::getActiveUserId()) {
 				return $this->failureResult(null, 'Cannot transfer a list to yourself.');
-			}else if ($patron->isStaff()) {
+			} else {
 				$interface->assign('listId', $listId);
 				$interface->assign('newListOwner', $patron);
 				return [
@@ -11712,8 +11712,6 @@ class MyAccount_AJAX extends JSON_Action {
 							'isAdminFacing' => 'true',
 						]) . "</button>",
 				];
-			}else{
-				return $this->failureResult(null, 'Cannot transfer a list to the specified user.');
 			}
 		}else{
 			return $this->failureResult(null, 'User not found.');
@@ -11832,22 +11830,20 @@ class MyAccount_AJAX extends JSON_Action {
 		$patron->find();
 		$numResults = $patron->count();
 		if ($numResults == 1 && $patron->find(true)) {
-			if ($patron->isStaff()) {
-				$interface->assign('listGroupId', $listGroupId);
-				$interface->assign('newListGroupOwner', $patron);
-				return [
-					'success' => true,
-					'title' => translate([
-						'text' => 'List Group Transfer',
-						'isAdminFacing' => true,
-					]),
-					'modalBody' => $interface->fetch('MyAccount/listGroupTransferConfirm.tpl'),
-					'modalButtons' => "<button id='listTransferProcesBtn' class='tool btn btn-primary' onclick='AspenDiscovery.Lists.listGroupTransferProcess(\"$listGroupId\", \"$patron->id\")'>" . translate([
-							'text' => 'Confirm',
-							'isAdminFacing' => 'true',
-						]) . "</button>",
-				];
-			}
+			$interface->assign('listGroupId', $listGroupId);
+			$interface->assign('newListGroupOwner', $patron);
+			return [
+				'success' => true,
+				'title' => translate([
+					'text' => 'List Group Transfer',
+					'isAdminFacing' => true,
+				]),
+				'modalBody' => $interface->fetch('MyAccount/listGroupTransferConfirm.tpl'),
+				'modalButtons' => "<button id='listTransferProcesBtn' class='tool btn btn-primary' onclick='AspenDiscovery.Lists.listGroupTransferProcess(\"$listGroupId\", \"$patron->id\")'>" . translate([
+						'text' => 'Confirm',
+						'isAdminFacing' => 'true',
+					]) . "</button>",
+			];
 		}
 		return [
 			'success' => false
@@ -11972,21 +11968,19 @@ class MyAccount_AJAX extends JSON_Action {
 		$patron->find();
 		$numResults = $patron->count();
 		if ($numResults == 1 && $patron->find(true)) {
-			if ($patron->isStaff()) {
-				$interface->assign('newListOwner', $patron);
-				return [
-					'success' => true,
-					'title' => translate([
-						'text' => 'Transfer All Lists',
-						'isAdminFacing' => true,
-					]),
-					'modalBody' => $interface->fetch('MyAccount/listsTransferConfirm.tpl'),
-					'modalButtons' => "<button id='listsTransferProcesBtn' class='tool btn btn-primary' onclick='AspenDiscovery.Lists.listsTransferProcess(\"$patron->id\")'>" . translate([
-							'text' => 'Confirm',
-							'isAdminFacing' => 'true',
-						]) . "</button>",
-				];
-			}
+			$interface->assign('newListOwner', $patron);
+			return [
+				'success' => true,
+				'title' => translate([
+					'text' => 'Transfer All Lists',
+					'isAdminFacing' => true,
+				]),
+				'modalBody' => $interface->fetch('MyAccount/listsTransferConfirm.tpl'),
+				'modalButtons' => "<button id='listsTransferProcesBtn' class='tool btn btn-primary' onclick='AspenDiscovery.Lists.listsTransferProcess(\"$patron->id\")'>" . translate([
+						'text' => 'Confirm',
+						'isAdminFacing' => 'true',
+					]) . "</button>",
+			];
 		}
 		return [
 			'success' => false
