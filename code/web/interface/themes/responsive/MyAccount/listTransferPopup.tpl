@@ -11,7 +11,7 @@
 			<input type="hidden" name="listId" id="listId" value="{$listId}"/>
 			<div class="form-group">
 				<label for="newListOwner" class="control-label">
-                    {translate text="Enter the barcode or local administrator username for the staff user to whom you would like to transfer this list" isAdminFacing=true}
+                    {translate text="Enter the barcode or username for the user to whom you would like to transfer this list" isAdminFacing=true}
 				</label>
 				<input type="text" id="newListOwner" name="newListOwner" value="" class="form-control required">
 			</div>

@@ -11,7 +11,7 @@
 		<div>
 			<div class="form-group">
 				<label for="newListOwner" class="control-label">
-                    {translate text="Enter the barcode or local administrator username for the staff user to whom you would like to transfer all lists to" isAdminFacing=true}
+                    {translate text="Enter the barcode or username for the user to whom you would like to transfer all lists to" isAdminFacing=true}
 				</label>
 				<input type="text" id="newListOwner" name="newListOwner" value="" class="form-control required">
 			</div>

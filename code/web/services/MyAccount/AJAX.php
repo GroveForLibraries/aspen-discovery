@@ -11830,6 +11830,9 @@ class MyAccount_AJAX extends JSON_Action {
 		$patron->find();
 		$numResults = $patron->count();
 		if ($numResults == 1 && $patron->find(true)) {
+			if ($patron->id == UserAccount::getActiveUserId()) {
+				return $this->failureResult(null, 'Cannot transfer a list group to yourself.');
+			}
 			$interface->assign('listGroupId', $listGroupId);
 			$interface->assign('newListGroupOwner', $patron);
 			return [
@@ -11968,6 +11971,9 @@ class MyAccount_AJAX extends JSON_Action {
 		$patron->find();
 		$numResults = $patron->count();
 		if ($numResults == 1 && $patron->find(true)) {
+			if ($patron->id == UserAccount::getActiveUserId()) {
+				return $this->failureResult(null, 'Cannot transfer lists to yourself.');
+			}
 			$interface->assign('newListOwner', $patron);
 			return [
 				'success' => true,
