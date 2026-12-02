@@ -989,7 +989,7 @@ pre a{ldelim}
     background-color: {$primaryBackgroundColor};
 {rdelim}
 
-.calendar-event .calendar-event-title a{ldelim}
+.calendar-event .calendar-event-title, .calendar-event .calendar-event-title a{ldelim}
 	color: {$primaryForegroundColor}
 {rdelim}
 
